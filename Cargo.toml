@@ -1,0 +1,14 @@
+[package]
+name = "pumpkin-fly-plugin"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# This is the api crate that makes creating plugins easier, and has wit definitions
+pumpkin-plugin-api = { version = "0.1.0", path = "../../../Pumpkin/pumpkin-plugin-api" }
+
+[profile.release]
+lto = true
