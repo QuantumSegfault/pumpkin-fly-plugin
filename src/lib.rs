@@ -18,7 +18,7 @@ impl Plugin for FlyPlugin {
             name: "fly_command".into(),
             version: env!("CARGO_PKG_VERSION").into(),
             authors: vec!["QuantumSegfault".into(), "CuzImClicks".into()],
-            description: "A simple example plugin".into(),
+            description: "Adds the `/fly` command to control flight ability and speed.".into(),
             dependencies: vec![],
         }
     }
@@ -50,7 +50,7 @@ impl Plugin for FlyPlugin {
         };
 
         ctx.register_permission(&perm)?;
-        ctx.register_command(command, "fly_command:fly_command".into());
+        ctx.register_command(command, "fly_command:fly_command");
 
         Ok(())
     }
@@ -66,8 +66,8 @@ impl CommandHandler for BaseExecutor {
     fn handle(
         &self,
         sender: pumpkin_plugin_api::command::CommandSender,
-        server: pumpkin_plugin_api::Server,
-        args: pumpkin_plugin_api::command::ConsumedArgs,
+        _server: pumpkin_plugin_api::Server,
+        _args: pumpkin_plugin_api::command::ConsumedArgs,
     ) -> pumpkin_plugin_api::Result<i32, pumpkin_plugin_api::command::CommandError> {
         let Some(player) = sender.as_player() else {
             let err_text = TextComponent::text("Failed to get ");
@@ -107,8 +107,8 @@ struct NoSpeedExecutor;
 impl CommandHandler for NoSpeedExecutor {
     fn handle(
         &self,
-        sender: pumpkin_plugin_api::command::CommandSender,
-        server: pumpkin_plugin_api::Server,
+        _sender: pumpkin_plugin_api::command::CommandSender,
+        _server: pumpkin_plugin_api::Server,
         args: pumpkin_plugin_api::command::ConsumedArgs,
     ) -> pumpkin_plugin_api::Result<i32, pumpkin_plugin_api::command::CommandError> {
         let Arg::Players(targets) = args.get_value("target") else {
@@ -136,8 +136,8 @@ struct WithSpeedExecutor;
 impl CommandHandler for WithSpeedExecutor {
     fn handle(
         &self,
-        sender: pumpkin_plugin_api::command::CommandSender,
-        server: pumpkin_plugin_api::Server,
+        _sender: pumpkin_plugin_api::command::CommandSender,
+        _server: pumpkin_plugin_api::Server,
         args: pumpkin_plugin_api::command::ConsumedArgs,
     ) -> pumpkin_plugin_api::Result<i32, pumpkin_plugin_api::command::CommandError> {
         let Arg::Players(targets) = args.get_value("target") else {

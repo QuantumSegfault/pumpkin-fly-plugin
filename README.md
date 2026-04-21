@@ -11,5 +11,3 @@ cargo build --release --target=wasm32-wasip2
 ```
 
 The plugin will be output into `target/wasm32-wasip2/release/pumpkin_fly_plugin.wasm`
-
-**NOTE**: This is currently built against a fork of Pumpkin that fixes a key issue. Will be updated to reference upstream once its merged in. It is not possible to build the plugin at this time without modifying `Cargo.toml`.
