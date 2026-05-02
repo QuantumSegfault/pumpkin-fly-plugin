@@ -20,6 +20,7 @@ impl Plugin for FlyPlugin {
             authors: vec!["QuantumSegfault".into(), "CuzImClicks".into()],
             description: "Adds the `/fly` command to control flight ability and speed.".into(),
             dependencies: vec![],
+            permissions: vec![]
         }
     }
 
