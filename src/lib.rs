@@ -29,7 +29,7 @@ impl Plugin for FlyPlugin {
 
         let with_speed = CommandNode::argument(
             "speed",
-            &pumpkin_plugin_api::command_wit::ArgumentType::Float((Some(0.0), Some(1.0))),
+            &pumpkin_plugin_api::command_wit::ArgumentType::Float((Some(0.0), Some(100.0))),
         )
         .execute(WithSpeedExecutor);
 
