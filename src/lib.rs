@@ -20,28 +20,30 @@ impl Plugin for FlyPlugin {
             authors: vec!["QuantumSegfault".into(), "CuzImClicks".into()],
             description: "Adds the `/fly` command to control flight ability and speed.".into(),
             dependencies: vec![],
-            permissions: vec![]
+            permissions: vec![],
         }
     }
 
     fn on_load(&mut self, ctx: Context) -> pumpkin_plugin_api::Result<()> {
-        let mut command = Command::new(&["fly".to_string()], "Gives you the ability to fly.");
-
-        let with_speed = CommandNode::argument(
-            "speed",
-            &pumpkin_plugin_api::command_wit::ArgumentType::Float((Some(0.0), Some(100.0))),
+        let command = Command::new(
+            &["fly".to_string()],
+            "Grants or revokes the ability to fly. Also controls flight speed.",
         )
-        .execute(WithSpeedExecutor);
-
-        let no_speed = CommandNode::argument(
-            "target",
-            &pumpkin_plugin_api::command_wit::ArgumentType::Players,
+        .then(
+            CommandNode::argument(
+                "target",
+                &pumpkin_plugin_api::command_wit::ArgumentType::Players,
+            )
+            .execute(NoSpeedExecutor)
+            .then(
+                CommandNode::argument(
+                    "speed",
+                    &pumpkin_plugin_api::command_wit::ArgumentType::Float((Some(0.0), Some(100.0))),
+                )
+                .execute(WithSpeedExecutor),
+            ),
         )
-        .execute(NoSpeedExecutor);
-        no_speed.then(with_speed);
-
-        command.then(no_speed);
-        command = command.execute(BaseExecutor);
+        .execute(BaseExecutor);
 
         let perm = Permission {
             node: "fly_command:fly_command".into(),
@@ -71,20 +73,17 @@ impl CommandHandler for BaseExecutor {
         _args: pumpkin_plugin_api::command::ConsumedArgs,
     ) -> pumpkin_plugin_api::Result<i32, pumpkin_plugin_api::command::CommandError> {
         let Some(player) = sender.as_player() else {
-            let err_text = TextComponent::text("Failed to get ");
-
-            let err_text_sender = TextComponent::text("`sender`");
-            err_text_sender
-                .italic(true)
-                .color_named(pumpkin_plugin_api::common::NamedColor::Red);
-
-            let err_text_end = TextComponent::text(" as player.");
-            err_text_end.color_named(pumpkin_plugin_api::common::NamedColor::Red);
-
-            err_text
+            let err_text = TextComponent::text("Failed to get ")
                 .color_named(pumpkin_plugin_api::common::NamedColor::Red)
-                .add_child(err_text_sender)
-                .add_child(err_text_end);
+                .add_child(
+                    TextComponent::text("`sender`")
+                        .italic(true)
+                        .color_named(pumpkin_plugin_api::common::NamedColor::Red),
+                )
+                .add_child(
+                    TextComponent::text(" as player.")
+                        .color_named(pumpkin_plugin_api::common::NamedColor::Red),
+                );
 
             return Err(CommandError::CommandFailed(err_text));
         };
