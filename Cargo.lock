@@ -202,15 +202,16 @@ dependencies = [
 
 [[package]]
 name = "pumpkin-fly-plugin"
-version = "1.1.2"
+version = "1.1.3"
 dependencies = [
  "pumpkin-plugin-api",
 ]
 
 [[package]]
 name = "pumpkin-plugin-api"
-version = "0.1.0"
-source = "git+https://github.com/Pumpkin-MC/Pumpkin#7034b698d047b85175b7e79b47c75ff866732b38"
+version = "0.1.0-dev+26.2-26.45"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09559c59b3c594994856d81a4101b6b10be3843542b191bb1d0a4fff19058888"
 dependencies = [
  "postcard",
  "serde_json",

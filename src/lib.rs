@@ -24,7 +24,7 @@ impl Plugin for FlyPlugin {
         }
     }
 
-    fn on_load(&mut self, ctx: Context) -> pumpkin_plugin_api::Result<()> {
+    fn on_load(&self, ctx: Context) -> pumpkin_plugin_api::Result<()> {
         let command = Command::new(
             &["fly".to_string()],
             "Grants or revokes the ability to fly. Also controls flight speed.",
@@ -58,7 +58,7 @@ impl Plugin for FlyPlugin {
         Ok(())
     }
 
-    fn on_unload(&mut self, _context: Context) -> pumpkin_plugin_api::Result<()> {
+    fn on_unload(&self, _context: Context) -> pumpkin_plugin_api::Result<()> {
         Ok(())
     }
 }
